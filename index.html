@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Clean Relay — Professional Cleaning, On Demand | DFW</title>
-  <meta name="description" content="Clean Relay connects DFW homeowners and property managers with vetted independent cleaners. Book online in 60 seconds. Serving Mansfield, Arlington, Midlothian and surrounding areas." />
+  <meta name="description" content="Clean Relay connects DFW homeowners and property managers with vetted independent cleaners. Request a free quote online. Serving Mansfield, Arlington, Midlothian and surrounding areas." />
   <link rel="icon" type="image/x-icon" href="favicon.ico">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
@@ -447,6 +447,21 @@
     .b2b-link a { color: white; font-weight: 600; text-decoration: none; }
     .b2b-link a:hover { text-decoration: underline; }
 
+
+    /* ── SERVICE REQUEST FORM ── */
+    #request { background: white; padding: 100px 80px; }
+    .request-form { background: white; border-radius: 18px; padding: 28px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 12px 32px rgba(0,0,0,0.15); }
+    .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .request-form label { display: flex; flex-direction: column; gap: 6px; font-size: 0.75rem; font-weight: 600; color: var(--ink); font-family: 'Montserrat', sans-serif; }
+    .request-form input, .request-form select, .request-form textarea { font-family: 'Open Sans', sans-serif; font-size: 0.9rem; color: var(--ink); padding: 11px 12px; border: 1.5px solid var(--gray); border-radius: 10px; background: white; width: 100%; }
+    .request-form input:focus, .request-form select:focus, .request-form textarea:focus { outline: none; border-color: var(--teal); }
+    .request-form textarea { resize: vertical; }
+    .request-form .book-btn-large { border: none; cursor: pointer; background: var(--teal); color: white; width: 100%; }
+    .request-form .book-btn-large:hover { background: var(--teal-light); }
+    .form-status { font-size: 0.85rem; color: var(--teal); text-align: center; min-height: 1em; }
+    @media (max-width: 1024px) { #request { padding: 80px 40px; } }
+    @media (max-width: 768px) { #request { padding: 64px 24px; } .form-row-2 { grid-template-columns: 1fr; } .request-form { padding: 22px; } }
+
     /* ── FOOTER ── */
     footer { background: var(--ink); padding: 64px 80px 36px; }
     .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 1fr; gap: 48px; padding-bottom: 48px; border-bottom: 1px solid rgba(255,255,255,0.07); }
@@ -514,7 +529,7 @@
     <li><a href="business.html">Business</a></li>
     <li><a href="faq.html">FAQ</a></li>
     <li><a href="contractors.html">Join as Cleaner</a></li>
-    <li><a href="https://cleanrelay.bookingkoala.com/booknow" class="nav-cta">Book Now</a></li>
+    <li><a href="#request" class="nav-cta">Request Service</a></li>
   </ul>
   <div class="nav-hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
 </nav>
@@ -527,7 +542,7 @@
   <a href="business.html" style="display:block;padding:12px 0;font-weight:500;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--gray);">Business</a>
   <a href="faq.html" style="display:block;padding:12px 0;font-weight:500;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--gray);">FAQ</a>
   <a href="contractors.html" style="display:block;padding:12px 0;font-weight:500;color:var(--teal);text-decoration:none;border-bottom:1px solid var(--gray);">Join as Cleaner</a>
-  <a href="https://cleanrelay.bookingkoala.com/booknow" style="display:block;margin-top:16px;background:var(--teal);color:white;text-align:center;padding:14px;border-radius:10px;font-weight:600;text-decoration:none;">Book Now</a>
+  <a href="#request" onclick="toggleMenu()" style="display:block;margin-top:16px;background:var(--teal);color:white;text-align:center;padding:14px;border-radius:10px;font-weight:600;text-decoration:none;">Request Service</a>
 </div>
 
 <!-- HERO -->
@@ -535,7 +550,7 @@
   <div class="hero-left">
     <div class="hero-badge"><div class="badge-dot"></div>Now Serving DFW — Mansfield · Arlington · Midlothian</div>
     <h1>Your Home, <em>Spotlessly Clean.</em> Guaranteed.</h1>
-    <p class="hero-sub">Clean Relay connects DFW homeowners and property managers with vetted, background-checked independent cleaners. Book online in 60 seconds no phone calls, no hassle.</p>
+    <p class="hero-sub">Clean Relay connects DFW homeowners and property managers with vetted, background-checked independent cleaners.</p>
     <div class="hero-pricing">
       <div class="hero-pricing-label">Starting From</div>
       <div class="hero-pricing-items">
@@ -554,18 +569,14 @@
   <div class="hero-promo-inner">
     <div class="promo-badge">LIMITED OFFER</div>
     <div class="promo-text">
-      <strong>$25 Off Your First Clean — Launching June 1st</strong>
-      <span class="promo-code">Use code: <em>25OFF</em> at checkout!</span>
+      <strong>$25 Off Your First Clean</strong>
+      <span class="promo-code">Mention code <em>25OFF</em> in your request!</span>
       <span class="promo-fine">*One per customer · First booking only</span>
     </div>
-    <div class="promo-countdown">
-  <span class="countdown-label">Bookings go live in</span>
-  <span id="countdown-timer" class="countdown-time">--d --h --m</span>
-</div>
   </div>
 </div>
     <div class="hero-actions">
-      <a href="https://cleanrelay.bookingkoala.com/booknow" class="btn-primary">Book a Clean →</a>
+      <a href="#request" class="btn-primary">Request Service →</a>
       <a href="#services" class="btn-outline">See Pricing →</a>
     </div>
     <div class="hero-trust">
@@ -585,7 +596,7 @@
 
 <!-- STATS STRIP -->
 <div class="stats-strip reveal">
-  <div class="stat-item"><div class="stat-num">60s</div><div class="stat-label">Average booking time</div></div>
+  <div class="stat-item"><div class="stat-num">24hr</div><div class="stat-label">Request response time</div></div>
   <div class="stat-item"><div class="stat-num">100%</div><div class="stat-label">Background-checked cleaners</div></div>
   <div class="stat-item"><div class="stat-num">20%</div><div class="stat-label">Weekly recurring discount</div></div>
   <div class="stat-item"><div class="stat-num">DFW</div><div class="stat-label">Locally built & operated</div></div>
@@ -651,21 +662,21 @@
             <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
           </div>
           <div class="how-badge-text">
-            <h4>Booking Confirmed</h4>
-            <p>Instant confirmation sent</p>
+            <h4>Request Received</h4>
+            <p>We reply within 24 hours</p>
           </div>
         </div>
       </div>
       <div class="reveal">
         <div class="section-label">How It Works</div>
         <h2 class="section-title">Clean in <em>three steps.</em></h2>
-        <p class="section-sub">No phone calls. No negotiations. Book your clean the way you order everything else, online in minutes.</p>
+        <p class="section-sub">Tell us what you need and we handle the rest. No chasing cleaners, no guesswork.</p>
         <div class="how-steps" style="margin-top:40px;">
           <div class="how-step">
             <div class="step-num-circle">1</div>
             <div>
-              <h3>Book Online in 60 Seconds</h3>
-              <p>Select your service, home size, preferred date, and any extras. You'll see your exact price before you pay. Instant confirmation by email.</p>
+              <h3>Submit a Service Request</h3>
+              <p>Tell us the service, property size, preferred date, and any extras. We'll confirm availability and your exact price within 24 hours.</p>
             </div>
           </div>
           <div class="how-step">
@@ -703,7 +714,7 @@
           <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
         </div>
         <h3>Saves Your Time</h3>
-        <p>Book online in 60 seconds. No calls, no back and forth. Just a clean home waiting for you.</p>
+        <p>Send one quick request and we take it from there. No calling around, no back and forth.</p>
       </div>
 
       <div class="trust-feat">
@@ -735,7 +746,7 @@
           <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
         </div>
         <h3>Here When You Need Us</h3>
-        <p>Questions before your booking? Same-day bookings available. We're real people and we respond within a few hours.</p>
+        <p>Questions before you book? Same-day service available. We're real people and we respond within a few hours.</p>
       </div>
 
       <div class="trust-feat">
@@ -743,7 +754,7 @@
           <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
         </div>
         <h3>Secure, Cashless Payment</h3>
-        <p>Pay online through our secure checkout. No cash, no awkward conversations at the door.</p>
+        <p>Payment is handled securely online. No cash, no awkward conversations at the door.</p>
       </div>
 
     </div>
@@ -775,7 +786,7 @@
             <li>Dusting surfaces & furniture</li>
             <li>Trash removal throughout</li>
           </ul>
-          <a href="https://cleanrelay.bookingkoala.com/booknow" class="service-cta">Book Standard Clean →</a>
+          <a href="#request" class="service-cta" data-service="Standard Clean">Request Standard Clean →</a>
         </div>
       </div>
       <div class="service-card reveal">
@@ -794,7 +805,7 @@
             <li>Inside oven & refrigerator</li>
             <li>Grout scrubbing in showers</li>
           </ul>
-          <a href="https://cleanrelay.bookingkoala.com/booknow" class="service-cta">Book Deep Clean →</a>
+          <a href="#request" class="service-cta" data-service="Deep Clean">Request Deep Clean →</a>
         </div>
       </div>
       <div class="service-card reveal">
@@ -813,7 +824,7 @@
             <li>Inside fridge & oven</li>
             <li>Window tracks & sills</li>
           </ul>
-          <a href="https://cleanrelay.bookingkoala.com/booknow" class="service-cta">Book Move-In/Out Clean →</a>
+          <a href="#request" class="service-cta" data-service="Move-In / Move-Out">Request Move-In/Out Clean →</a>
         </div>
       </div>
       <div class="service-card reveal">
@@ -832,7 +843,7 @@
             <li>Declutter coaching included</li>
             <li>Pairs with any clean service</li>
           </ul>
-          <a href="https://cleanrelay.bookingkoala.com/booknow" class="service-cta">Book Organization Session →</a>
+          <a href="#request" class="service-cta" data-service="Space Organization">Request Organization Session →</a>
         </div>
       </div>
     </div>
@@ -922,22 +933,22 @@
   </div>
 </section>
 
-<!-- BOOK NOW CTA -->
-<section id="booknow">
+<!-- SERVICE REQUEST FORM -->
+<section id="request">
   <div class="container">
     <div class="booknow-inner reveal">
       <div class="booknow-left">
         <div class="section-label">Ready to Get Started?</div>
-        <h2 class="section-title">A cleaner home is<em> 60 seconds away.</em></h2>
-        <p class="section-sub">Flat-rate pricing. Vetted pros. Satisfaction guaranteed. Book online right now, no calls, no back and forth.</p>
+        <h2 class="section-title">Tell us what<em> you need.</em></h2>
+        <p class="section-sub">Share a few details and we'll confirm availability and your exact price within 24 hours. No commitment.</p>
         <div class="booknow-features">
           <div class="booknow-feat">
             <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
-            See your exact price before you pay
+            Free, no-obligation quote
           </div>
           <div class="booknow-feat">
             <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
-            Instant booking confirmation by email
+            Response within 24 hours
           </div>
           <div class="booknow-feat">
             <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
@@ -948,15 +959,38 @@
             Serving Mansfield, Arlington &amp; Midlothian
           </div>
         </div>
+        <p class="b2b-link" style="margin-top:28px;">Managing multiple properties? <a href="business.html">Submit a business inquiry →</a></p>
       </div>
       <div class="booknow-right">
-        <p>Start your booking</p>
-        <a href="https://cleanrelay.bookingkoala.com/booknow" class="book-btn-large">
-          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-          Book My Clean Now →
-        </a>
-        <p class="book-note">Takes 60 seconds · No account required</p>
-        <p class="b2b-link">Managing multiple properties? <a href="business.html">Submit a business inquiry →</a></p>
+        <!-- FORMSPREE: replace YOUR_FORM_ID with the ID from your Formspree dashboard -->
+        <form id="requestForm" class="request-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+          <input type="hidden" name="_subject" value="New service request — trycleanrelay.com" />
+          <!-- PLACEHOLDER FIELDS: swap these once your final fields are decided -->
+          <div class="form-row">
+            <label>Full Name<input type="text" name="name" required autocomplete="name" /></label>
+          </div>
+          <div class="form-row form-row-2">
+            <label>Email<input type="email" name="email" required autocomplete="email" /></label>
+            <label>Phone<input type="tel" name="phone" autocomplete="tel" /></label>
+          </div>
+          <div class="form-row">
+            <label>Service Needed
+              <select name="service" id="serviceSelect" required>
+                <option value="">Select a service</option>
+                <option>Standard Clean</option>
+                <option>Deep Clean</option>
+                <option>Move-In / Move-Out</option>
+                <option>Space Organization</option>
+                <option>Not sure yet</option>
+              </select>
+            </label>
+          </div>
+          <div class="form-row">
+            <label>Tell us more<textarea name="message" rows="4" placeholder="Property size, preferred date, promo code, anything we should know"></textarea></label>
+          </div>
+          <button type="submit" class="book-btn-large">Send My Request →</button>
+          <p class="form-status" id="formStatus" role="status"></p>
+        </form>
       </div>
     </div>
   </div>
@@ -970,7 +1004,7 @@
         <a href="index.html" style="text-decoration:none;">
           <img src="logo.png" alt="Clean Relay" style="height:42px;width:auto;object-fit:contain;" />
         </a>
-        <p>Professional on-demand cleaning for DFW homeowners and property managers. Book online. Come home to clean.</p>
+        <p>Professional on-demand cleaning for DFW homeowners and property managers. Schedule your next cleaning.</p>
       </div>
       <div class="footer-col">
         <h4>Company</h4>
@@ -1022,36 +1056,32 @@
     m.style.display = m.style.display === 'none' ? 'block' : 'none';
   }
 
-  // Countdown timer — bookings go live June 1st 2026
-  function updateCountdown() {
-    const end = new Date('2026-06-01T00:00:00');
-    const now = new Date();
-    const diff = end - now;
+  // Service buttons pre-select the matching service in the form
+  document.querySelectorAll('[data-service]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const sel = document.getElementById('serviceSelect');
+      if (sel) sel.value = btn.dataset.service;
+    });
+  });
 
-    const el = document.getElementById('countdown-timer');
-    const label = document.querySelector('.countdown-label');
-
-    if (!el) return;
-
-    if (diff <= 0) {
-      if (label) label.textContent = 'Bookings are live!';
-      el.textContent = 'Book Now →';
-      el.style.cursor = 'pointer';
-      el.onclick = function() {
-        window.location.href = 'https://cleanrelay.bookingkoala.com/booknow';
-      };
-      return;
+  // Send the form to Formspree without leaving the page
+  const form = document.getElementById('requestForm');
+  const statusEl = document.getElementById('formStatus');
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    statusEl.textContent = 'Sending...';
+    try {
+      const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } });
+      if (res.ok) {
+        form.reset();
+        statusEl.textContent = 'Thank you! We received your request and will reply within 24 hours.';
+      } else {
+        statusEl.textContent = 'Something went wrong. Please email contact@trycleanrelay.com.';
+      }
+    } catch (err) {
+      statusEl.textContent = 'Something went wrong. Please email contact@trycleanrelay.com.';
     }
-
-    const d = Math.floor(diff / (1000*60*60*24));
-    const h = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
-    const m = Math.floor((diff % (1000*60*60)) / (1000*60));
-    const s = Math.floor((diff % (1000*60)) / 1000);
-
-    el.textContent = d + 'd ' + h + 'h ' + m + 'm ' + s + 's';
-  }
-  updateCountdown();
-  setInterval(updateCountdown, 1000);
+  });
 </script>
 
 </body>
