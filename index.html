@@ -459,8 +459,31 @@
     .request-form .book-btn-large { border: none; cursor: pointer; background: var(--teal); color: white; width: 100%; }
     .request-form .book-btn-large:hover { background: var(--teal-light); }
     .form-status { font-size: 0.85rem; color: var(--teal); text-align: center; min-height: 1em; }
+    .field-label { display: block; font-size: 0.75rem; font-weight: 600; color: var(--ink); font-family: 'Montserrat', sans-serif; margin-bottom: 6px; }
+    .schedule-picker { display: grid; grid-template-columns: 1fr 120px; gap: 12px; }
+    .cal { border: 1.5px solid var(--gray); border-radius: 12px; padding: 10px; }
+    .cal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+    .cal-title { font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 0.9rem; color: var(--ink); }
+    .cal-nav { background: var(--teal-faint); color: var(--teal); border: none; width: 30px; height: 30px; border-radius: 8px; font-size: 1.2rem; cursor: pointer; line-height: 1; }
+    .cal-nav:disabled { opacity: 0.3; cursor: default; }
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; text-align: center; }
+    .cal-dow span { font-size: 0.65rem; font-weight: 600; color: var(--gray-mid); padding: 2px 0; font-family: 'Montserrat', sans-serif; }
+    .cal-day { border: none; background: none; font-family: 'Open Sans', sans-serif; font-size: 0.8rem; color: var(--ink); height: 32px; border-radius: 8px; cursor: pointer; }
+    .cal-day:hover:not(:disabled) { background: var(--teal-faint); }
+    .cal-day:disabled { color: #d1d5db; cursor: default; }
+    .cal-day.today { font-weight: 700; color: var(--teal); }
+    .cal-day.selected { background: var(--teal); color: white; font-weight: 600; }
+    .time-list { border: 1.5px solid var(--gray); border-radius: 12px; padding: 8px; max-height: 268px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; scrollbar-width: thin; scrollbar-color: #14b8a6 transparent; }
+    .time-slot { border: 1.5px solid var(--gray); background: white; border-radius: 8px; padding: 9px 4px; font-size: 0.8rem; font-weight: 600; color: var(--ink); cursor: pointer; font-family: 'Montserrat', sans-serif; flex-shrink: 0; }
+    .time-slot:hover { border-color: var(--teal-light); }
+    .time-slot.selected { background: var(--teal); border-color: var(--teal); color: white; }
+    .time-list.disabled .time-slot { opacity: 0.4; pointer-events: none; }
+    .request-form p.schedule-note, .request-form p.form-status { text-transform: none; letter-spacing: 0; font-family: 'Open Sans', sans-serif; margin: 8px 0 0; }
+    .request-form p.schedule-note, .request-form .schedule-note { font-size: 0.75rem; font-weight: 500; color: var(--gray-mid); }
+    .request-form p.schedule-note.error { color: #b91c1c; }
+    .request-form p.form-status { font-size: 0.85rem; font-weight: 600; color: var(--teal); text-align: center; }
     @media (max-width: 1024px) { #request { padding: 80px 40px; } }
-    @media (max-width: 768px) { #request { padding: 64px 24px; } .form-row-2 { grid-template-columns: 1fr; } .request-form { padding: 22px; } }
+    @media (max-width: 768px) { #request { padding: 64px 24px; } .form-row-2 { grid-template-columns: 1fr; } .schedule-picker { grid-template-columns: 1fr; } .time-list { flex-direction: row; max-height: none; overflow-x: auto; overflow-y: hidden; } .time-slot { padding: 9px 12px; white-space: nowrap; } .request-form { padding: 22px; } }
 
     /* ── FOOTER ── */
     footer { background: var(--ink); padding: 64px 80px 36px; }
@@ -962,8 +985,8 @@
         <p class="b2b-link" style="margin-top:28px;">Managing multiple properties? <a href="business.html">Submit a business inquiry →</a></p>
       </div>
       <div class="booknow-right">
-        <!-- FORMSPREE: replace YOUR_FORM_ID with the ID from your Formspree dashboard -->
-        <form id="requestForm" class="request-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+        <!-- FORMSPREE form ID: moewjgly -->
+        <form id="requestForm" class="request-form" action="https://formspree.io/f/moewjgly" method="POST">
           <input type="hidden" name="_subject" value="New service request — trycleanrelay.com" />
           <!-- PLACEHOLDER FIELDS: swap these once your final fields are decided -->
           <div class="form-row">
@@ -986,7 +1009,25 @@
             </label>
           </div>
           <div class="form-row">
-            <label>Tell us more<textarea name="message" rows="4" placeholder="Property size, preferred date, promo code, anything we should know"></textarea></label>
+            <span class="field-label">Preferred Date &amp; Time</span>
+            <div class="schedule-picker">
+              <div class="cal" id="cal">
+                <div class="cal-head">
+                  <button type="button" class="cal-nav" id="calPrev" aria-label="Previous month">&#8249;</button>
+                  <span class="cal-title" id="calTitle"></span>
+                  <button type="button" class="cal-nav" id="calNext" aria-label="Next month">&#8250;</button>
+                </div>
+                <div class="cal-grid cal-dow"><span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span></div>
+                <div class="cal-grid" id="calDays"></div>
+              </div>
+              <div class="time-list" id="timeList" aria-label="Preferred time"></div>
+            </div>
+            <input type="hidden" name="preferred_date" id="prefDate" />
+            <input type="hidden" name="preferred_time" id="prefTime" />
+            <p class="schedule-note" id="scheduleNote">Pick a date, then a time. We'll confirm availability within 24 hours.</p>
+          </div>
+          <div class="form-row">
+            <label>Tell us more<textarea name="message" rows="4" placeholder="Property size, promo code, anything we should know"></textarea></label>
           </div>
           <button type="submit" class="book-btn-large">Send My Request →</button>
           <p class="form-status" id="formStatus" role="status"></p>
@@ -1064,16 +1105,100 @@
     });
   });
 
+  // ── Date & time picker ──
+  // Time slots: 8:00 AM to 5:00 PM, every 30 minutes (business hours 8 AM to 6 PM)
+  const SLOT_START = 8, SLOT_END = 17, SLOT_STEP = 30;
+  const MAX_MONTHS_AHEAD = 3;
+  const calDays = document.getElementById('calDays');
+  const calTitle = document.getElementById('calTitle');
+  const prevBtn = document.getElementById('calPrev');
+  const nextBtn = document.getElementById('calNext');
+  const timeList = document.getElementById('timeList');
+  const prefDate = document.getElementById('prefDate');
+  const prefTime = document.getElementById('prefTime');
+  const note = document.getElementById('scheduleNote');
+  const today = new Date(); today.setHours(0,0,0,0);
+  let view = new Date(today.getFullYear(), today.getMonth(), 1);
+  let selectedDate = null;
+
+  function fmtDate(d) { return d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' }); }
+
+  function renderCal() {
+    calTitle.textContent = view.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+    calDays.innerHTML = '';
+    const first = view.getDay();
+    const daysInMonth = new Date(view.getFullYear(), view.getMonth() + 1, 0).getDate();
+    for (let i = 0; i < first; i++) calDays.appendChild(document.createElement('span'));
+    for (let day = 1; day <= daysInMonth; day++) {
+      const d = new Date(view.getFullYear(), view.getMonth(), day);
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'cal-day'; b.textContent = day;
+      if (d < today) b.disabled = true;
+      if (d.getTime() === today.getTime()) b.classList.add('today');
+      if (selectedDate && d.getTime() === selectedDate.getTime()) b.classList.add('selected');
+      b.addEventListener('click', () => { selectedDate = d; prefDate.value = fmtDate(d); renderCal(); renderTimes(); updateNote(); });
+      calDays.appendChild(b);
+    }
+    const monthsAhead = (view.getFullYear() - today.getFullYear()) * 12 + view.getMonth() - today.getMonth();
+    prevBtn.disabled = monthsAhead <= 0;
+    nextBtn.disabled = monthsAhead >= MAX_MONTHS_AHEAD;
+  }
+
+  function renderTimes() {
+    timeList.innerHTML = '';
+    timeList.classList.toggle('disabled', !selectedDate);
+    const now = new Date();
+    const isToday = selectedDate && selectedDate.getTime() === today.getTime();
+    let keepSelection = false;
+    for (let mins = SLOT_START * 60; mins <= SLOT_END * 60; mins += SLOT_STEP) {
+      const h = Math.floor(mins / 60), m = mins % 60;
+      if (isToday && (h * 60 + m) <= (now.getHours() * 60 + now.getMinutes())) continue;
+      const label = ((h + 11) % 12 + 1) + ':' + String(m).padStart(2, '0') + (h < 12 ? ' AM' : ' PM');
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'time-slot'; b.textContent = label;
+      if (prefTime.value === label) { b.classList.add('selected'); keepSelection = true; }
+      b.addEventListener('click', () => {
+        prefTime.value = label;
+        timeList.querySelectorAll('.time-slot').forEach(x => x.classList.remove('selected'));
+        b.classList.add('selected'); updateNote();
+      });
+      timeList.appendChild(b);
+    }
+    if (!keepSelection) prefTime.value = '';
+    if (selectedDate && !timeList.children.length) {
+      timeList.innerHTML = '<span class="schedule-note">No times left today. Pick another date.</span>';
+    }
+  }
+
+  function updateNote() {
+    note.classList.remove('error');
+    if (prefDate.value && prefTime.value) note.textContent = 'Requested: ' + prefDate.value + ' at ' + prefTime.value;
+    else if (prefDate.value) note.textContent = prefDate.value + '. Now pick a time.';
+  }
+
+  prevBtn.addEventListener('click', () => { view.setMonth(view.getMonth() - 1); renderCal(); });
+  nextBtn.addEventListener('click', () => { view.setMonth(view.getMonth() + 1); renderCal(); });
+  renderCal(); renderTimes();
+
   // Send the form to Formspree without leaving the page
   const form = document.getElementById('requestForm');
   const statusEl = document.getElementById('formStatus');
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
+    if (!prefDate.value || !prefTime.value) {
+      note.textContent = 'Please pick a preferred date and time.';
+      note.classList.add('error');
+      document.getElementById('cal').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
     statusEl.textContent = 'Sending...';
     try {
       const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } });
       if (res.ok) {
         form.reset();
+        selectedDate = null; prefDate.value = ''; prefTime.value = '';
+        renderCal(); renderTimes();
+        note.textContent = "Pick a date, then a time. We'll confirm availability within 24 hours.";
         statusEl.textContent = 'Thank you! We received your request and will reply within 24 hours.';
       } else {
         statusEl.textContent = 'Something went wrong. Please email contact@trycleanrelay.com.';
